@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>WaferLens · Defect analysis</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell product"><span class="mark" aria-hidden="true"></span>WaferLens</div>
+  </header>
+  <main class="shell">
+    <section class="heading" aria-labelledby="title">
+      <h1 id="title">Wafer defect analysis</h1>
+      <p>Group failed dies, locate patterns, and compare edge and center failure rates.</p>
+    </section>
+    <noscript><p>This visual analyzer requires JavaScript. The command-line analyzer also supports CSV scans.</p></noscript>
+    <div class="workspace">
+      <aside aria-label="Scan inputs" class="panel settings">
+        <form id="scan-form">
+          <h2>Scan inputs</h2>
+          <label for="sample">Example scan</label>
+          <div class="inline">
+            <select id="sample">
+              <option value="edge">Edge band</option>
+              <option value="center">Center patch</option>
+              <option value="diagonal">Diagonal residue</option>
+            </select>
+            <button type="button" id="load">Load</button>
+          </div>
+          <label for="file">Import a scan</label>
+          <input id="file" type="file" accept=".csv,text/csv" aria-describedby="csv-hint">
+          <p class="hint" id="csv-hint">UTF-8 CSV with columns <code>x,y,result</code>. Use <code>pass</code> or <code>fail</code> for each measured die.</p>
+          <div class="dimensions">
+            <div><label for="width">Grid width</label><input id="width" type="number" min="3" max="81" value="29" required></div>
+            <div><label for="height">Grid height</label><input id="height" type="number" min="3" max="81" value="29" required></div>
+          </div>
+          <label for="neighbors">Group adjacent dies</label>
+          <select id="neighbors">
+            <option value="4">4 neighbors · shared sides</option>
+            <option value="8">8 neighbors · sides and corners</option>
+          </select>
+          <button class="primary" type="submit" id="run" disabled>Run analysis</button>
+          <p class="status" id="status" role="status">Loading example…</p>
+        </form>
+      </aside>
+      <section class="panel analysis" aria-labelledby="analysis-title">
+        <div class="analysis-heading">
+          <div><h2 id="analysis-title">Results</h2><p id="scan-name">Load an example or import a scan.</p></div>
+          <span id="grid-label" class="grid-label" hidden></span>
+        </div>
+        <dl class="metrics" aria-label="Scan summary">
+          <div><dt>Measured dies</dt><dd id="measured">—</dd></div>
+          <div><dt>Failure rate</dt><dd id="failure">—</dd></div>
+          <div><dt>Defect groups</dt><dd id="group-count">—</dd></div>
+        </dl>
+        <div class="results">
+          <figure class="map-section">
+            <div class="map-stage"><canvas id="map" role="img" aria-label="Empty wafer map"></canvas></div>
+            <figcaption class="legend">
+              <span><i class="pass" aria-hidden="true"></i>Passed</span>
+              <span><i class="fail" aria-hidden="true"></i>Failed</span>
+              <span><i class="missing" aria-hidden="true"></i>Unmeasured</span>
+              <span><i class="selected" aria-hidden="true"></i>Selected group</span>
+            </figcaption>
+          </figure>
+          <div class="details">
+            <h3>Failure by region</h3>
+            <dl class="regions">
+              <div><dt>Outer band</dt><dd id="edge">—</dd></div>
+              <div><dt>Inner area</dt><dd id="center">—</dd></div>
+            </dl>
+            <p class="hint">The outer band starts at 80% of the normalized radius.</p>
+            <h3>Defect groups</h3>
+            <p class="hint" id="cluster-summary">Choose a group to highlight its dies.</p>
+            <ol class="clusters" id="clusters" aria-label="Defect groups"></ol>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
