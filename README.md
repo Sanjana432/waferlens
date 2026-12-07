@@ -11,7 +11,7 @@ python -m waferlens build
 python -m waferlens serve
 ```
 
-Open [the local dashboard](http://127.0.0.1:8196/). Set another port with `serve --port 8280`. On Windows, use a GCC or Clang toolchain with its bin directory on the path, or run `python -m waferlens build --compiler "C:\path\to\g++.exe"`.
+Open [the local dashboard](http://127.0.0.1:8196/). Set another port with `serve --port 8280`. On Windows, use a MinGW-w64 GCC toolchain such as MSYS2 UCRT64. Add its bin directory to your path for the build or pass `--compiler "C:\path\to\g++.exe"`. The built analyzer links its compiler runtime statically so the Python service can run from a fresh shell.
 
 ## Try it
 

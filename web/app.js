@@ -91,7 +91,7 @@ function drawMap() {
   canvas.setAttribute(
     "aria-label",
     width + " by " + height + " wafer map with " + results.tested + " measured dies, " +
-      results.failed + " failed dies and " + clusters.length + " groups." +
+      results.failed + " failed dies and " + clusters.length + (clusters.length === 1 ? " group." : " groups.") +
       (selected ? " Group " + selected + " is highlighted." : "")
   );
 }

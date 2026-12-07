@@ -30,7 +30,7 @@ def build(compiler=None):
     BINARY.parent.mkdir(exist_ok=True)
     flags = ["-std=c++17", "-O2", "-Wall", "-Wextra", "-Wpedantic"]
     if os.name == "nt":
-        flags.extend(["-static-libgcc", "-static-libstdc++"])
+        flags.append("-static")
     subprocess.run(
         [compiler, *flags, str(ROOT / "native" / "cluster.cpp"), "-o", str(BINARY)],
         check=True,
