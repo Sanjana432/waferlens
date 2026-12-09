@@ -53,3 +53,5 @@ node --check web/app.js
 ```
 
 The tests exercise the actual C++ binary through Python, the terminal interface, and the local HTTP routes. They include deterministic ranking, diagonal connectivity, incomplete measurement coverage, malformed input, and native-protocol validation.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
